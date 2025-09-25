@@ -1,20 +1,49 @@
-<h2>Welcome {{ user.username }}</h2>
-<a href="{% url 'logout' %}">Logout</a>
-<a href="{% url 'create_task' %}">Create New Task</a>
-<ul>
-    {% for task in tasks %}
-        <li>
-            <p>Title: {{ task.title }}</p>
-            <p>Description: {{ task.description }}</p> - 
-            {% if task.completed %}
-                Completed
-            {% else %}
-                Not Completed
-            {% endif %}
-            - <a href="{% url 'update_task' task.id %}">Edit</a>
-            - <a href="{% url 'delete_task' task.id %}">Delete</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-600 text-white px-6 py-4 flex justify-between items-center shadow-md">
+    <h1 class="text-lg font-semibold">Todo App</h1>
+    <div class="space-x-4">
+      <span class="font-medium">Welcome, {{ user.username }}</span>
+      <a href="{% url 'logout' %}" class="hover:underline">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container mx-auto mt-8 max-w-2xl">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold">Your Tasks</h2>
+      <a href="{% url 'create_task' %}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+        + New Task
+      </a>
+    </div>
+
+    <ul class="space-y-3">
+      {% for task in tasks %}
+        <li class="bg-white p-4 rounded-lg shadow flex justify-between items-center">
+          <div>
+            <span class="font-medium">{{ task.title }}</span>
+            <span class="ml-2 text-sm {% if task.completed %}text-green-600{% else %}text-red-600{% endif %}">
+              {% if task.completed %}✅ Completed{% else %}❌ Pending{% endif %}
+            </span>
+          </div>
+          <div class="space-x-3">
+            <a href="{% url 'update_task' task.id %}" class="text-blue-600 hover:underline">Edit</a>
+            <a href="{% url 'delete_task' task.id %}" class="text-red-600 hover:underline">Delete</a>
+          </div>
         </li>
-    {% empty %}
-        <li>No tasks available.</li>
-    {% endfor %}
-</ul>
+      {% empty %}
+        <p class="text-gray-500">No tasks yet. Create one above!</p>
+      {% endfor %}
+    </ul>
+  </div>
+
+</body>
+</html>
